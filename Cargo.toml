@@ -1,0 +1,16 @@
+[package]
+name = "vicsweeper"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []   # CLI only, no third-party crates. A future GUI belongs behind `gui = [...]`.
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
